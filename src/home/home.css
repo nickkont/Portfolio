@@ -589,12 +589,12 @@ html { scrollbar-color: var(--stone) var(--bg); }
 .form__done[hidden] { display: none; }
 
 /* listings */
-.listings { padding-block: clamp(96px, 14vh, 170px); }
+.listings { padding-block: clamp(64px, 9vh, 110px); }
 .listings .h2 { margin-bottom: clamp(32px, 5vh, 56px); }
 .listings__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 32px; }
 .listing { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
 .listing__media { position: relative; display: block; }
-.listing__media .ph, .listing__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.listing__media .ph, .listing__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
 .listing__media img { display: block; }
 .listing__tag { position: absolute; top: 16px; left: 16px; background: var(--gold); color: var(--gold-ink); font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 99px; }
 .listing__body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
@@ -613,10 +613,21 @@ html { scrollbar-color: var(--stone) var(--bg); }
 .listings__h button { font: inherit; letter-spacing: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; transition: color 250ms ease; }
 .listings__h button[aria-selected='true'] { color: var(--ink); cursor: default; }
 .listings__h button[aria-selected='false']:hover { color: var(--ink); }
-.listings__h button + button::before { content: '/'; color: var(--line); margin-right: 0.6em; }
+.listings__h button:first-child::after { content: ' /'; color: var(--line); }
 .listings__h button[aria-selected='false'] { opacity: 0.55; }
+@media (max-width: 760px) { .listings__h { font-size: 2rem; } }
 .listings__grid[hidden] { display: none; }
 .listings__grid:not([hidden]) { animation: tabIn 450ms var(--ease-out); }
 @keyframes tabIn { from { opacity: 0; transform: translateY(12px); } }
 .listing--past .listing__media img { filter: grayscale(0.35); }
 .listing__tag--past { background: var(--ink); color: #fff; }
+
+/* compact side-by-side listing cards on wider screens */
+.listings__grid { grid-template-columns: 1fr; max-width: 980px; gap: 24px; }
+@media (min-width: 761px) {
+  .listing { flex-direction: row; }
+  .listing__media { flex: 0 0 44%; }
+  .listing__media img { height: 100%; aspect-ratio: auto; min-height: 280px; }
+  .listing__body { padding: 28px; gap: 10px; justify-content: center; }
+  .listing__price { font-size: 1.75rem; }
+}
