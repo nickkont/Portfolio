@@ -246,8 +246,7 @@
       <section class="about" id="about" aria-labelledby="about-h">
         <div class="wrap about__grid">
           <figure class="about__photo" data-reveal="curtain">
-            <!-- TODO: candid photo of Nick in the neighborhood -->
-            <div class="ph ph--tall"><span class="ph__label">[TODO: photo on Ditmars Blvd]</span></div>
+            <img class="ph ph--tall about__img" src="/img/ditmars-blvd-station.webp" alt="The Astoria–Ditmars Blvd N/Q subway station stairs on 31st Street in Astoria, Queens" width="736" height="675" loading="lazy" />
           </figure>
           <div class="about__copy">
             <h2 id="about-h" class="h2" data-reveal="mask"><span>Hey! I'm <em>Nick</em></span></h2>
@@ -328,12 +327,39 @@
       <!-- ───────── Listings ───────── -->
       <section class="listings" id="listings" aria-labelledby="listings-h">
         <div class="wrap">
-          <h2 id="listings-h" class="h2" data-reveal="mask"><span>Current listings</span></h2>
-          <div class="listings__grid">
+          <h2 id="listings-h" class="h2 listings__h" data-reveal="mask"><span role="tablist" aria-label="Listings">
+            <button type="button" role="tab" id="tab-current" aria-selected="true" aria-controls="panel-current" data-tab="current">Current listings</button>
+            <button type="button" role="tab" id="tab-past" aria-selected="false" aria-controls="panel-past" data-tab="past" tabindex="-1">Past listings</button>
+          </span></h2>
+          <div class="listings__grid" id="panel-current" role="tabpanel" aria-labelledby="tab-current">
             <article class="listing" data-reveal>
+              <a class="listing__media" href="https://www.zillow.com/homedetails/23-38-29th-St-3-Astoria-NY-11105/467008743_zpid/" target="_blank" rel="noopener">
+                <img src="https://photos.zillowstatic.com/fp/eb0ecd88b142b7f3730d1c6540b053f4-cc_ft_960.jpg" alt="Private bedroom for rent at 23-38 29th St #3, Astoria" width="960" height="720" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="listing__tag">For rent · Room</span>
+              </a>
+              <div class="listing__body">
+                <p class="listing__price">$1,300<span>/mo</span></p>
+                <h3 class="listing__title">23-38 29th St #3</h3>
+                <p class="listing__loc">Ditmars, Astoria · 11105</p>
+                <ul class="chips listing__chips">
+                  <li>Private room in a 4-bed</li>
+                  <li>110 sq ft</li>
+                  <li>2 min to N/W</li>
+                  <li>Available Dec 14</li>
+                </ul>
+                <p class="listing__desc">A private bedroom in a shared 4-bedroom apartment, with a built-in mirrored sliding-door closet, tile floors and a window A/C. Furnished shared space with 3 housemates and 1 dog. About a 2-minute walk to the Astoria–Ditmars Blvd station. 12-month lease, 1/4 of electric.</p>
+                <div class="listing__actions">
+                  <a class="btn btn--solid btn--sm" href="#contact">Ask about it</a>
+                  <a class="link" href="https://www.zillow.com/homedetails/23-38-29th-St-3-Astoria-NY-11105/467008743_zpid/" target="_blank" rel="noopener">View on Zillow</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="listings__grid" id="panel-past" role="tabpanel" aria-labelledby="tab-past" hidden>
+            <article class="listing listing--past">
               <a class="listing__media" href="https://www.zillow.com/homedetails/23-38-29th-St-1-Astoria-NY-11105/466800228_zpid/" target="_blank" rel="noopener">
                 <img src="/img/listings/23-38-29th-st.webp" alt="Bright bedroom for rent at 23-38 29th St, Astoria, with a large window and tile floors" width="1020" height="768" loading="lazy" />
-                <span class="listing__tag">For rent · Room</span>
+                <span class="listing__tag listing__tag--past">Rented</span>
               </a>
               <div class="listing__body">
                 <p class="listing__price">$1,600<span>/mo</span></p>
@@ -343,11 +369,10 @@
                   <li>Largest of 4 bedrooms</li>
                   <li>176 sq ft</li>
                   <li>1 block to N/W</li>
-                  <li>Available Dec 1</li>
-                </ul>
+                                  </ul>
                 <p class="listing__desc">A bright private room in a quiet two-family house, with room for a king bed, desk and dresser. Shared kitchen, bath and living area with 3 housemates and 1 dog. Near Astoria Park and Ditmars restaurants. 12-month lease, utilities split.</p>
                 <div class="listing__actions">
-                  <a class="btn btn--solid btn--sm" href="#contact">Ask about it</a>
+                  <a class="btn btn--solid btn--sm" href="#contact">Find me one like it</a>
                   <a class="link" href="https://www.zillow.com/homedetails/23-38-29th-St-1-Astoria-NY-11105/466800228_zpid/" target="_blank" rel="noopener">View on Zillow</a>
                 </div>
               </div>
