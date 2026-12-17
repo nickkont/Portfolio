@@ -274,6 +274,63 @@ function selectTab(tab) {
     document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
   });
 }
+// ── Listings: split each tab into pages of PER_PAGE cards
+const PER_PAGE = 6;
+document.querySelectorAll('.listings__grid').forEach((grid) => {
+  const cards = [...grid.querySelectorAll('.listing')];
+  const pages = Math.ceil(cards.length / PER_PAGE);
+  if (pages < 2) return;
+  const pager = document.createElement('nav');
+  pager.className = 'pager';
+  pager.setAttribute('aria-label', 'Listing pages');
+  grid.append(pager);
+  function show(page, scroll) {
+    cards.forEach((c, i) => {
+      const on = Math.floor(i / PER_PAGE) === page;
+      c.toggleAttribute('data-page-hidden', !on);
+      if (on) c.classList.add('in'); // skip the scroll-reveal for cards shown by paging
+    });
+    const btn = (label, to, extra = '') => `<button type="button" data-to="${to}" ${extra}>${label}</button>`;
+    pager.innerHTML =
+      btn('&larr;<span class="sr"> Previous page</span>', page - 1, page === 0 ? 'disabled' : '') +
+      Array.from({ length: pages }, (_, p) => btn(p + 1, p, p === page ? 'aria-current="page"' : '')).join('') +
+      btn('&rarr;<span class="sr"> Next page</span>', page + 1, page === pages - 1 ? 'disabled' : '');
+    if (scroll) document.getElementById('listings').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }
+  pager.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b && !b.disabled) show(Number(b.dataset.to), true);
+  });
+  show(0, false);
+});
+
+// ── Listing page photo gallery
+const gallery = document.querySelector('[data-gallery]');
+if (gallery) {
+  const main = gallery.querySelector('[data-gallery-main]');
+  const thumbs = [...gallery.querySelectorAll('[data-gallery-thumb]')];
+  const count = gallery.querySelector('[data-gallery-count]');
+  let at = 0;
+  const go = (i) => {
+    if (!thumbs.length) return;
+    at = (i + thumbs.length) % thumbs.length;
+    const t = thumbs[at];
+    main.src = t.dataset.src;
+    main.alt = t.dataset.alt;
+    thumbs.forEach((b) => b.removeAttribute('aria-current'));
+    t.setAttribute('aria-current', 'true');
+    t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (count) count.textContent = `${at + 1} / ${thumbs.length}`;
+  };
+  thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => go(at - 1));
+  gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => go(at + 1));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') go(at - 1);
+    if (e.key === 'ArrowRight') go(at + 1);
+  });
+}
+
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => selectTab(t));
   t.addEventListener('keydown', (e) => {
