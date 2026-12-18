@@ -4,5 +4,7 @@
   <url><loc>https://nickkont.com/listings/18-28-21st-rd-2b/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nickkont.com/listings/23-38-29th-st-3/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nickkont.com/listings/23-38-29th-st-1/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://nickkont.com/ukrainian/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nickkont.com/russian/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://nickkont.com/software/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>

@@ -15,6 +15,8 @@ export default defineConfig({
       input: {
         main: resolve(dir, 'index.html'),
         software: resolve(dir, 'software/index.html'),
+        ukrainian: resolve(dir, 'ukrainian/index.html'),
+        russian: resolve(dir, 'russian/index.html'),
         ...listingPages,
       },
     },
