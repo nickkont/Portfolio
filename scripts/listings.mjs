@@ -198,6 +198,8 @@ for (const l of listings) {
 const urls = [
   ['/', 'weekly', '1.0'],
   ...listings.map((l) => [pageUrl(l), 'weekly', isPast(l) ? '0.4' : '0.8']),
+  ['/ukrainian/', 'monthly', '0.7'],
+  ['/russian/', 'monthly', '0.7'],
   ['/software/', 'monthly', '0.4'],
 ];
 writeFileSync(
