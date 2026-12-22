@@ -15,7 +15,7 @@ export const listings = [
     slug: '19-23-ditmars-blvd-2b',
     status: 'current',
     tag: 'For rent · 2 bed',
-    price: 3600,
+    price: 3450,
     period: 'mo',
     title: '19-23 Ditmars Blvd #2B',
     street: '19-23 Ditmars Blvd',
