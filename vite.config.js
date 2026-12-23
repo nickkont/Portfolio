@@ -17,6 +17,8 @@ export default defineConfig({
         software: resolve(dir, 'software/index.html'),
         ukrainian: resolve(dir, 'ukrainian/index.html'),
         russian: resolve(dir, 'russian/index.html'),
+        greek: resolve(dir, 'greek/index.html'),
+        landlords: resolve(dir, 'landlords/index.html'),
         ...listingPages,
       },
     },
